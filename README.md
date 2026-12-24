@@ -25,6 +25,9 @@ learned and understood, written in my own words so I remember it.
 - [Password Spray: Why Lockout Misses It](dfir/password-spray-correlation.md) — a real spray in my lab, and how correlation turned 53 alerts into 3 that matter
 - [Automated Response on Free-Tier Tools](dfir/free-tier-siem-response-design.md) — push alerts instead of polling, and isolate with the DFIR tool instead of the EDR
 
+### SOC Homelab Reports
+- [SSH Password Spray, 2026-09-24](homelab/2026-09-24-password-spray-report.md) — a real attack in my lab from port scan to case records: timeline, triage, ATT&CK mapping and what failed
+
 ### AI & LLMs
 - [Wiring LLM providers into an app (Claude / Gemini)](ai/swappable-llm-providers.md) — swappable AI backends, and the API gotchas: a constructed client isn't working auth, dated model names 404, "thinking" models return empty output, and free tiers need retries
 - [Data Leakage: When the Test Set Has Already Been Seen](ai/data-leakage-in-attack-splits.md) — how my F1 went from 0.917 to 0.481 on an honest split
@@ -93,4 +96,4 @@ Every entry follows the same shape:
 - **Details** — the actual mechanics, commands, or gotchas
 - **Source** — where I learned it
 
-_Count: 45 entries_
+_Count: 46 entries_
