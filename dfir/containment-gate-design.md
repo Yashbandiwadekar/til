@@ -35,6 +35,21 @@ at once, that's either a real outbreak *or* a broken rule — and mass automated
 isolation is the wrong answer to both. So wide firing forces a human in the loop
 regardless.
 
+More rules the design ended up with:
+
+- **Record "expired" separately from "denied".** Both mean no action, but "nobody
+  answered" is a staffing problem and "someone said no" is a decision.
+- **Keep a never-isolate list:** domain controllers, hypervisors, backup servers and
+  the SIEM itself. For these, isolation *is* the outage.
+- **The allowlist that skips approval starts empty.** A rule earns its place only
+  after running clean for weeks. Ransomware canary files are the usual first
+  candidate, because there waiting costs more than being wrong.
+- **Start in dry-run**, logging what it *would* have done.
+
+**Failing closed in practice:** I ran a real password spray through the pipeline with
+the forensic tool deliberately not deployed. Triage and isolation were skipped with a
+specific reason on each case, enrichment still ran, and all three cases were written.
+
 ## Source
 
 Designing the containment gate in my SIEM/EDR/DFIR automation project. The gate
