@@ -20,6 +20,12 @@ accounts — is the signal.
 Detection: **Event ID 4769** (Kerberos service ticket requested) with
 `TicketEncryptionType = 0x17`, excluding machine accounts (`$`) and `krbtgt`.
 
+Two things I learned turning that into a rule:
+- **Group alerts by the requesting account, not the DC.** One run hits many service
+  accounts from a single user, and that user is who I want to see.
+- Some old applications really do ask for RC4, so baseline first. And the DC has to
+  [audit and ship these events](ad-audit-policy-for-detections.md) at all.
+
 Requesting the ticket (attacker side):
 ```
 # Impacket

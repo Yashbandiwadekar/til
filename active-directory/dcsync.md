@@ -36,7 +36,8 @@ secretsdump.py -just-dc-user Administrator <domain>/<user>:<pass>@<DC>
 - **Remove replication rights from everything that isn't a DC.** Audit the
   domain object ACL directly.
 - Run **BloodHound** yourself to find who can reach these rights through chains.
-- Enable **Directory Service Access** auditing so 4662 is actually generated.
+- Enable **Directory Service Access** auditing so 4662 is actually generated (see
+  [audit policy for AD detections](ad-audit-policy-for-detections.md)).
 
 ## Source
 
