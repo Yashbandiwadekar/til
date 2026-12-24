@@ -4,7 +4,8 @@
 > building. One file per concept, kept concise on purpose.
 
 I'm working through cybersecurity — SOC/blue-team, DFIR, and Active Directory
-security — so most notes land there for now. Each entry is something I actually
+security — so many notes land there, next to coursework and what my own projects
+teach me. Each entry is something I actually
 learned and understood, written in my own words so I remember it.
 
 ## Entries
@@ -14,12 +15,28 @@ learned and understood, written in my own words so I remember it.
 ### Active Directory
 - [Kerberoasting](active-directory/kerberoasting.md) — how attackers crack service-account passwords offline, and how to detect it
 - [DCSync](active-directory/dcsync.md) — abusing replication rights to pull password hashes from a domain controller
+- [AD Detections Are Blind Without Audit Policy](active-directory/ad-audit-policy-for-detections.md) — which audit setting feeds which event ID, and why the DC needs an agent too
+- [ADCS Certificate Abuse](active-directory/adcs-certificate-abuse.md) — a misconfigured template lets a user log in as an admin, and a password reset doesn't undo it
+- [Kerberos Delegation Abuse](active-directory/kerberos-delegation-abuse.md) — unconstrained, constrained and RBCD, and the directory change that gives each away
 
 ### DFIR & Automation
 - [Why automated containment needs a human gate](dfir/containment-gate-design.md) — the asymmetry that makes some response actions safe to automate and others not
+- [Silent Detection Failures](dfir/silent-detection-failures.md) — two real cases where "0 alerts" meant the rule could never fire
+- [Password Spray: Why Lockout Misses It](dfir/password-spray-correlation.md) — a real spray in my lab, and how correlation turned 53 alerts into 3 that matter
+- [Automated Response on Free-Tier Tools](dfir/free-tier-siem-response-design.md) — push alerts instead of polling, and isolate with the DFIR tool instead of the EDR
 
 ### AI & LLMs
 - [Wiring LLM providers into an app (Claude / Gemini)](ai/swappable-llm-providers.md) — swappable AI backends, and the API gotchas: a constructed client isn't working auth, dated model names 404, "thinking" models return empty output, and free tiers need retries
+- [Data Leakage: When the Test Set Has Already Been Seen](ai/data-leakage-in-attack-splits.md) — how my F1 went from 0.917 to 0.481 on an honest split
+- [Pooled AUROC Can Hide a Model That Isn't Working](ai/pooled-auroc-and-simple-baselines.md) — 0.80 overall, 0.50 on one day, and a flow counter that matched my Transformer
+- [A Zero-Knowledge Proof Can Prove the Wrong Thing](ai/zk-watermark-ownership-forgery.md) — forging model ownership without a prior commitment, and the committed-seed fix
+
+### Network & Web
+- [TLS 1.3 Says It's TLS 1.2](network/tls13-version-field.md) — the obvious version field is frozen, so read `supported_versions`
+- ["Only Localhost Can Call This" Breaks Behind a Tunnel](network/loopback-trust-behind-a-tunnel.md) — every visitor arrives from 127.0.0.1
+
+### OSINT
+- [Phishing Datasets That Give Away the Answer](osint/phishing-dataset-bias.md) — list formatting, takedowns and base rates that inflate detector scores
 
 ### Git & Tooling
 - [Making GitHub contributions actually count](git/make-contributions-count.md) — why real commits sometimes don't show on the graph
@@ -76,4 +93,4 @@ Every entry follows the same shape:
 - **Details** — the actual mechanics, commands, or gotchas
 - **Source** — where I learned it
 
-_Count: 33 entries_
+_Count: 45 entries_
