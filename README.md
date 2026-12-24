@@ -25,6 +25,12 @@ learned and understood, written in my own words so I remember it.
 - [Password Spray: Why Lockout Misses It](dfir/password-spray-correlation.md) — a real spray in my lab, and how correlation turned 53 alerts into 3 that matter
 - [Automated Response on Free-Tier Tools](dfir/free-tier-siem-response-design.md) — push alerts instead of polling, and isolate with the DFIR tool instead of the EDR
 
+### Incident Response
+- [Ransomware: The First Hours](incident-response/ransomware-first-hours.md) — isolate without powering off, stop sync jobs, and what to save before wiping anything
+- [Recovery Means Rebuilding Trust](incident-response/recovery-means-rebuilding-trust.md) — why "restore and reconnect" can restore the attacker, and gates instead of dates
+- [Backups That Survive Ransomware](incident-response/backups-that-survive-ransomware.md) — 3-2-1-1-0, and why sync is not backup
+- [Playbook: Compromised Linux Account](incident-response/compromised-linux-account-playbook.md) — from "the password attack worked" to scope, contain and recover
+
 ### SOC Homelab Reports
 - [SSH Password Spray, 2026-09-24](homelab/2026-09-24-password-spray-report.md) — a real attack in my lab from port scan to case records: timeline, triage, ATT&CK mapping and what failed
 
@@ -96,4 +102,4 @@ Every entry follows the same shape:
 - **Details** — the actual mechanics, commands, or gotchas
 - **Source** — where I learned it
 
-_Count: 46 entries_
+_Count: 50 entries_
